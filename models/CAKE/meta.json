@@ -1,0 +1,14 @@
+{
+  "symbol": "CAKE",
+  "trained_at": "2025-11-16T16:58:55.923376Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 0.45584722412150774,
+    "mae": 0.33381075495147716,
+    "mape": 0.107029412235659
+  },
+  "rows_in_data": 1807
+}

@@ -1,0 +1,14 @@
+{
+  "symbol": "AVAX",
+  "trained_at": "2025-11-16T16:53:41.985237Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 1.5042134551468227,
+    "mae": 1.0782516363728842,
+    "mape": 0.046368004636247774
+  },
+  "rows_in_data": 1814
+}

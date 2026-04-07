@@ -1,0 +1,31 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environments
+.venv/
+env/
+venv/
+ENV/
+
+# OS/System
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Large data files should be handled with LFS if needed, 
+# but current models are small (11MB).
+# data/ datasets can be included or ignored based on size.
+# data/*.csv
+
+# IDEs
+.vscode/
+.idea/
+
+# App metadata to keep separate
+2 Delete/

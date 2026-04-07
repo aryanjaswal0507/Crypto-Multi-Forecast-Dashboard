@@ -1,0 +1,14 @@
+{
+  "symbol": "CRO",
+  "trained_at": "2025-11-16T17:00:49.058178Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 0.0175451673648407,
+    "mae": 0.01220752147633235,
+    "mape": 0.0756672103689589
+  },
+  "rows_in_data": 2371
+}

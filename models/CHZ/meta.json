@@ -1,0 +1,14 @@
+{
+  "symbol": "CHZ",
+  "trained_at": "2025-11-16T16:59:54.730932Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 0.003012488517392539,
+    "mae": 0.002371243218086561,
+    "mape": 0.0655810306016443
+  },
+  "rows_in_data": 2196
+}

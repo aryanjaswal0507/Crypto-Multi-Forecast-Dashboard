@@ -1,0 +1,14 @@
+{
+  "symbol": "1INCH",
+  "trained_at": "2025-11-16T16:50:02.595885Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 0.02661354035020042,
+    "mae": 0.024085141960843406,
+    "mape": 0.11382813507343054
+  },
+  "rows_in_data": 1707
+}

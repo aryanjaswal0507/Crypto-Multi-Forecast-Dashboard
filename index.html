@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crypto Forge | AI Prediction Engine</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/js/all.min.js"></script>
+    <style>
+        :root {
+            --bg-base: #020617;
+            --bg-surface: rgba(15, 23, 42, 0.6);
+            --bg-card: rgba(30, 41, 59, 0.4);
+            --accent-primary: #3b82f6;
+            --accent-glow: rgba(59, 130, 246, 0.5);
+            --accent-success: #10b981;
+            --accent-danger: #ef4444;
+            --text-heading: #f8fafc;
+            --text-body: #94a3b8;
+            --border-glass: rgba(255, 255, 255, 0.08);
+            --sidebar-width: 300px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            outline: none;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: radial-gradient(circle at top right, #1e293b, var(--bg-base) 60%);
+            color: var(--text-body);
+            min-height: 100vh;
+            display: flex;
+            overflow-x: hidden;
+        }
+
+        /* Glassmorphism 2.0 Core */
+        .glass {
+            background: var(--bg-surface);
+            backdrop-filter: blur(12px) saturate(180%);
+            -webkit-backdrop-filter: blur(12px) saturate(180%);
+            border: 1px solid var(--border-glass);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            padding: 2.5rem 1.5rem;
+            position: fixed;
+            left: 0;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 2.5rem;
+            z-index: 100;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            letter-spacing: -0.02em;
+        }
+
+        .brand i {
+            color: var(--accent-primary);
+            filter: drop-shadow(0 0 8px var(--accent-glow));
+        }
+
+        .nav-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .nav-label {
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--accent-primary);
+            opacity: 0.8;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        select, input[type="range"] {
+            width: 100%;
+            background: rgba(2, 6, 23, 0.4);
+            border: 1px solid var(--border-glass);
+            border-radius: 12px;
+            padding: 0.8rem;
+            color: var(--text-heading);
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+
+        select:focus {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+        }
+
+        .btn-refresh {
+            background: linear-gradient(135deg, var(--accent-primary), #2563eb);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-refresh:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(59, 130, 246, 0.4);
+        }
+
+        /* Main Dashboard Content */
+        .dashboard-container {
+            flex: 1;
+            margin-left: var(--sidebar-width);
+            padding: 2.5rem 3.5rem;
+            max-width: 1600px;
+        }
+
+        .dashboard-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 3rem;
+        }
+
+        .title-group h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            margin-bottom: 0.25rem;
+        }
+
+        .price-group {
+            text-align: right;
+        }
+
+        .price-group .current-price {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--text-heading);
+            line-height: 1;
+        }
+
+        /* Metrics Grid */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .metric-card {
+            padding: 1.8rem;
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .metric-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent-primary);
+            opacity: 0.5;
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .metric-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-heading);
+        }
+
+        /* Chart Sections */
+        .chart-section {
+            display: grid;
+            grid-template-columns: 2.2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .chart-container {
+            border-radius: 24px;
+            padding: 1.5rem;
+            height: 520px;
+        }
+
+        .side-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .mini-card {
+            flex: 1;
+            padding: 1.5rem;
+            border-radius: 24px;
+        }
+
+        /* Staggered Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-item {
+            opacity: 0;
+            animation: fadeInUp 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+        }
+
+        /* Loading State */
+        #loadingOverlay {
+            position: fixed;
+            inset: 0;
+            background: var(--bg-base);
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.5s ease-in-out;
+        }
+
+        .loader {
+            width: 64px;
+            height: 64px;
+            border: 4px solid var(--border-glass);
+            border-top-color: var(--accent-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .fade-out { opacity: 0; pointer-events: none; }
+    </style>
+</head>
+<body>
+    <div id="loadingOverlay">
+        <div class="loader"></div>
+        <p style="margin-top: 2rem; font-weight: 500; letter-spacing: 0.05em; color: var(--accent-primary);">ANALYZING MARKET PATTERNS</p>
+    </div>
+
+    <aside class="sidebar glass">
+        <div class="brand">
+            <i class="fas fa-microchip"></i>
+            <span>FORGE AI</span>
+        </div>
+
+        <div class="nav-section">
+            <h4 class="nav-label">Market Select</h4>
+            <div class="input-group">
+                <select id="symbolSelect"></select>
+            </div>
+        </div>
+
+        <div class="nav-section">
+            <h4 class="nav-label">Prediction Parameters</h4>
+            <div class="input-group">
+                <span style="font-size: 0.85rem; margin-bottom: 0.25rem;">Horizon: <strong id="rangeVal">5 Days</strong></span>
+                <input type="range" id="forecastRange" min="1" max="14" value="5">
+            </div>
+            <div class="input-group" style="margin-top: 1rem;">
+                <span style="font-size: 0.85rem; margin-bottom: 0.25rem;">Historical Range:</span>
+                <select id="histSelect">
+                    <option value="7">One Week (7D)</option>
+                    <option value="30">One Month (30D)</option>
+                    <option value="90" selected>Short Term (90D)</option>
+                    <option value="180">Medium Term (180D)</option>
+                    <option value="365">Long Term (1Y)</option>
+                </select>
+            </div>
+        </div>
+
+        <button class="btn-refresh" id="refreshBtn">
+            <i class="fas fa-bolt"></i> RE-CALCULATE
+        </button>
+
+        <div style="margin-top: auto; padding-top: 2rem; border-top: 1px solid var(--border-glass);">
+            <div style="display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--accent-success);">
+                <div style="width: 8px; height: 8px; background: currentColor; border-radius: 50%;" class="pulse"></div>
+                Engine Online
+            </div>
+        </div>
+    </aside>
+
+    <main class="dashboard-container">
+        <header class="dashboard-header animate-item" style="animation-delay: 0.1s;">
+            <div class="title-group">
+                <h1 id="symTitle">BTC / USD</h1>
+                <p id="dateSub" style="font-weight: 500;">AI Forecasting Metadata Dashboard</p>
+            </div>
+            <div class="price-group">
+                <div class="current-price" id="topPrice">$0.00</div>
+                <div style="font-weight: 600; color: var(--accent-primary); letter-spacing: 0.05em; margin-top: 0.5rem;" id="topChange">+0.00%</div>
+            </div>
+        </header>
+
+        <section class="metrics-grid">
+            <div class="metric-card glass animate-item" style="animation-delay: 0.2s;">
+                <span class="metric-label">Neural Confidence</span>
+                <div class="metric-value" id="mConf">0%</div>
+            </div>
+            <div class="metric-card glass animate-item" style="animation-delay: 0.3s;">
+                <span class="metric-label">Market Signal</span>
+                <div class="metric-value" id="mSignal">HOLD</div>
+            </div>
+            <div class="metric-card glass animate-item" style="animation-delay: 0.4s;">
+                <span class="metric-label">Volatility Index</span>
+                <div class="metric-value" id="mVol">0%</div>
+            </div>
+            <div class="metric-card glass animate-item" style="animation-delay: 0.5s;">
+                <span class="metric-label">MDD Exposure</span>
+                <div class="metric-value" id="mMDD">0%</div>
+            </div>
+        </section>
+
+        <div class="chart-section">
+            <div class="chart-container glass animate-item" style="animation-delay: 0.6s;" id="pChart"></div>
+            <div class="side-stack">
+                <div class="mini-card glass animate-item" style="animation-delay: 0.7s;" id="rChart"></div>
+                <div class="mini-card glass animate-item" style="animation-delay: 0.8s;">
+                    <span class="metric-label">Engine Reasoning</span>
+                    <p id="reasonText" style="margin-top: 1rem; line-height: 1.6; font-size: 0.95rem;"></p>
+                </div>
+            </div>
+        <footer style="margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border-glass); display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: var(--text-body); opacity: 0.8;">
+            <div>
+                &copy; 2026 Aryan Jaswal. All Rights Reserved.
+            </div>
+            <div style="text-align: right; max-width: 500px; font-size: 0.75rem; font-style: italic;">
+                Disclaimer: AI-generated forecasts are for informational purposes only and do not constitute financial advice. Crypto trading involves significant risk.
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        let pChart, rChart;
+        // Auto-detect backend if frontend is served from a different port (e.g. Live Server on 3000)
+        const API_BASE = window.location.port !== '5001' ? 'http://127.0.0.1:5001' : '';
+
+        async function init() {
+            try {
+                const res = await fetch(`${API_BASE}/api/symbols`);
+                const data = await res.json();
+                if (data.success) {
+                    const select = document.getElementById('symbolSelect');
+                    data.symbols.forEach(s => {
+                        const opt = document.createElement('option');
+                        opt.value = s; opt.textContent = s;
+                        select.appendChild(opt);
+                    });
+                    if (data.symbols.length > 0) update();
+                }
+            } catch (err) { alert("Backend unreachable"); }
+        }
+
+        async function update() {
+            setLoading(true);
+            const sym = document.getElementById('symbolSelect').value;
+            try {
+                const res = await fetch(`${API_BASE}/api/forecast`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        symbol: sym,
+                        forecast_days: document.getElementById('forecastRange').value,
+                        hist_range_days: document.getElementById('histSelect').value
+                    })
+                });
+                const json = await res.json();
+                if (json.success) render(json.data, sym);
+            } finally { setLoading(false); }
+        }
+
+        function setLoading(state) {
+            const el = document.getElementById('loadingOverlay');
+            if (state) {
+                el.classList.remove('fade-out');
+                el.style.display = 'flex';
+            } else {
+                el.classList.add('fade-out');
+                setTimeout(() => el.style.display = 'none', 500);
+            }
+        }
+
+        function render(data, sym) {
+            // Header
+            document.getElementById('symTitle').textContent = `${sym} / USD`;
+            document.getElementById('topPrice').textContent = `$${data.current_price.toLocaleString(undefined, {maximumFractionDigits:6})}`;
+            document.getElementById('dateSub').textContent = `Market Intelligence Engine • Active Horizon`;
+            
+            const change = data.metrics.day1_change;
+            const changeEl = document.getElementById('topChange');
+            changeEl.textContent = `${change >= 0 ? '+' : ''}${change.toFixed(2)}% (24H Projection)`;
+            changeEl.style.color = change >= 0 ? 'var(--accent-success)' : 'var(--accent-danger)';
+
+            // Metrics
+            document.getElementById('mConf').textContent = `${data.metrics.model_confidence.toFixed(1)}%`;
+            document.getElementById('mSignal').textContent = data.metrics.signal;
+            document.getElementById('mSignal').style.color = data.metrics.signal.includes('BUY') ? 'var(--accent-success)' : (data.metrics.signal.includes('SELL') ? 'var(--accent-danger)' : 'var(--text-heading)');
+            
+            document.getElementById('mVol').textContent = `${data.risk.volatility_annual.toFixed(2)}%`;
+            document.getElementById('mMDD').textContent = `${data.risk.max_drawdown.toFixed(2)}%`;
+            document.getElementById('reasonText').textContent = data.metrics.signal_reason;
+
+            renderCharts(data);
+        }
+
+        function renderCharts(data) {
+            const f = data.forecast;
+            const pOptions = {
+                series: [
+                    { name: 'Historical', data: f.historical_prices.map((v, i) => ({ x: f.historical_dates[i], y: v })) },
+                    { name: 'AI Forecast', data: f.forecast_prices.map((v, i) => ({ x: f.forecast_dates[i], y: v })) }
+                ],
+                chart: { type: 'area', height: 480, toolbar: { show: false }, background: 'transparent', fontFamily: 'Outfit' },
+                stroke: { width: [2, 4], curve: 'smooth', dashArray: [0, 8] },
+                colors: ['#3b82f6', '#10b981'],
+                grid: { borderColor: 'rgba(255,255,255,0.05)' },
+                xaxis: { type: 'datetime', labels: { style: { colors: '#94a3b8' } } },
+                yaxis: { labels: { show: false } },
+                fill: { type: 'gradient', gradient: { opacityFrom: 0.3, opacityTo: 0.05 } },
+                tooltip: { theme: 'dark' },
+                legend: { position: 'top', horizontalAlign: 'right', labels: { colors: '#f8fafc' } }
+            };
+
+            if (pChart) pChart.destroy();
+            pChart = new ApexCharts(document.querySelector("#pChart"), pOptions);
+            pChart.render();
+
+            const rsi = data.rsi;
+            const rOptions = {
+                series: [{ name: 'RSI', data: rsi.values }],
+                chart: { type: 'line', height: 240, toolbar: { show: false }, background: 'transparent' },
+                stroke: { width: 2, curve: 'smooth' },
+                colors: ['#3b82f6'],
+                yaxis: { min: 0, max: 100, labels: { show: false } },
+                xaxis: { labels: { show: false } },
+                grid: { borderColor: 'rgba(255,255,255,0.05)' },
+                annotations: {
+                    yaxis: [
+                        { y: 70, borderColor: '#ef4444', label: { text: 'Oversold', style: { color: '#fff', background: '#ef4444' } } },
+                        { y: 30, borderColor: '#10b981', label: { text: 'Overbought', style: { color: '#fff', background: '#10b981' } } }
+                    ]
+                }
+            };
+            if (rChart) rChart.destroy();
+            rChart = new ApexCharts(document.querySelector("#rChart"), rOptions);
+            rChart.render();
+        }
+
+        document.getElementById('forecastRange').oninput = e => {
+            document.getElementById('rangeVal').textContent = `${e.target.value} Days`;
+        };
+
+        document.getElementById('refreshBtn').onclick = update;
+        document.getElementById('symbolSelect').onchange = update;
+        
+        init();
+    </script>
+</body>
+</html>

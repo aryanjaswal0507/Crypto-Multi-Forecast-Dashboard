@@ -1,0 +1,14 @@
+{
+  "symbol": "AR",
+  "trained_at": "2025-11-16T16:52:33.679038Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 0.447751861648195,
+    "mae": 0.28895464076741534,
+    "mape": 0.06362225601852495
+  },
+  "rows_in_data": 1913
+}

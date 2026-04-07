@@ -1,0 +1,14 @@
+{
+  "symbol": "BSV",
+  "trained_at": "2025-11-16T16:56:46.370300Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 2.3955149253897505,
+    "mae": 1.8655150285237632,
+    "mape": 0.08212127633266635
+  },
+  "rows_in_data": 2488
+}

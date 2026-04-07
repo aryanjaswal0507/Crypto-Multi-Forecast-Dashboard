@@ -1,0 +1,14 @@
+{
+  "symbol": "DCR",
+  "trained_at": "2025-11-16T17:03:21.719634Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 1.518023891447845,
+    "mae": 1.2799451766967778,
+    "mape": 0.0756011233227532
+  },
+  "rows_in_data": 3659
+}

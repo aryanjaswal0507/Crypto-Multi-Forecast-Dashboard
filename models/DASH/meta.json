@@ -1,0 +1,14 @@
+{
+  "symbol": "DASH",
+  "trained_at": "2025-11-16T17:02:41.627138Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 5.483817296821966,
+    "mae": 4.46801800378418,
+    "mape": 0.11245250830830816
+  },
+  "rows_in_data": 4164
+}

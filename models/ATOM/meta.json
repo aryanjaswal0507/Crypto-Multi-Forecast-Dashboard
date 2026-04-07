@@ -1,0 +1,14 @@
+{
+  "symbol": "ATOM",
+  "trained_at": "2025-11-16T16:53:14.757623Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 0.2566131273653047,
+    "mae": 0.13950840820058186,
+    "mape": 0.04179930852090063
+  },
+  "rows_in_data": 2325
+}

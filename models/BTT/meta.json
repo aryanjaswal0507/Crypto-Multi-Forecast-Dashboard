@@ -1,0 +1,14 @@
+{
+  "symbol": "BTT",
+  "trained_at": "2025-11-16T16:58:29.257700Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 1.9157435565811216e-08,
+    "mae": 1.3788207873695288e-08,
+    "mape": 0.025861833176834284
+  },
+  "rows_in_data": 1332
+}

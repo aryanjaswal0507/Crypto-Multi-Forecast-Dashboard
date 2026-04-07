@@ -1,0 +1,19 @@
+ * Serving Flask app 'server'
+ * Debug mode: on
+[31m[1mWARNING: This is a development server. Do not use it in a production deployment. Use a production WSGI server instead.[0m
+ * Running on all addresses (0.0.0.0)
+ * Running on http://127.0.0.1:5001
+ * Running on http://172.20.10.2:5001
+[33mPress CTRL+C to quit[0m
+ * Restarting with watchdog (fsevents)
+ * Debugger is active!
+ * Debugger PIN: 920-762-691
+127.0.0.1 - - [07/Apr/2026 15:16:47] "GET /api/symbols HTTP/1.1" 200 -
+127.0.0.1 - - [07/Apr/2026 15:18:34] "GET /api/symbols HTTP/1.1" 200 -
+127.0.0.1 - - [07/Apr/2026 15:18:34] "OPTIONS /api/forecast HTTP/1.1" 200 -
+127.0.0.1 - - [07/Apr/2026 15:18:35] "POST /api/forecast HTTP/1.1" 200 -
+127.0.0.1 - - [07/Apr/2026 15:18:36] "GET /api/symbols HTTP/1.1" 200 -
+127.0.0.1 - - [07/Apr/2026 15:18:37] "OPTIONS /api/forecast HTTP/1.1" 200 -
+127.0.0.1 - - [07/Apr/2026 15:18:38] "POST /api/forecast HTTP/1.1" 200 -
+127.0.0.1 - - [07/Apr/2026 15:19:30] "OPTIONS /api/forecast HTTP/1.1" 200 -
+127.0.0.1 - - [07/Apr/2026 15:19:30] "POST /api/forecast HTTP/1.1" 200 -

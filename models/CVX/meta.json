@@ -1,0 +1,14 @@
+{
+  "symbol": "CVX",
+  "trained_at": "2025-11-16T17:01:38.165384Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 0.3826260694396429,
+    "mae": 0.23913732700602214,
+    "mape": 0.09018889973792323
+  },
+  "rows_in_data": 1323
+}

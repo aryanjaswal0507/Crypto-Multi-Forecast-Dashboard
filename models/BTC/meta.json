@@ -1,0 +1,14 @@
+{
+  "symbol": "BTC",
+  "trained_at": "2025-11-16T16:58:04.025328Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 3872.437556730549,
+    "mae": 3096.4200520833338,
+    "mape": 0.027196161547770818
+  },
+  "rows_in_data": 5535
+}

@@ -1,0 +1,14 @@
+{
+  "symbol": "AAVE",
+  "trained_at": "2025-11-16T16:50:37.430098Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 16.07556266610304,
+    "mae": 11.386546664225255,
+    "mape": 0.04747893987980663
+  },
+  "rows_in_data": 1797
+}

@@ -1,0 +1,14 @@
+{
+  "symbol": "APE",
+  "trained_at": "2025-11-16T16:52:04.827253Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 0.24673147487235694,
+    "mae": 0.23904198068580626,
+    "mape": 0.5384455851942154
+  },
+  "rows_in_data": 1274
+}

@@ -1,0 +1,14 @@
+{
+  "symbol": "ADA",
+  "trained_at": "2025-11-16T16:51:03.316629Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 0.047710237907746256,
+    "mae": 0.03262926646410624,
+    "mape": 0.04678340424635412
+  },
+  "rows_in_data": 2812
+}

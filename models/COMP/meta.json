@@ -1,0 +1,14 @@
+{
+  "symbol": "COMP",
+  "trained_at": "2025-11-16T17:00:21.112451Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 3.3013695531309795,
+    "mae": 2.837493806111654,
+    "mape": 0.07523199428466568
+  },
+  "rows_in_data": 1910
+}

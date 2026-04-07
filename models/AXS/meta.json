@@ -1,0 +1,14 @@
+{
+  "symbol": "AXS",
+  "trained_at": "2025-11-16T16:54:08.588394Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 0.28586267392427234,
+    "mae": 0.23702840896224978,
+    "mape": 0.1382672006838065
+  },
+  "rows_in_data": 1772
+}

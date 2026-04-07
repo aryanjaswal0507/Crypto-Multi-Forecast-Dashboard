@@ -1,0 +1,12 @@
+streamlit
+pandas
+numpy
+matplotlib
+joblib
+tensorflow==2.19.1
+scikit-learn
+shap
+ipywidgets
+flask
+flask-cors
+scipy

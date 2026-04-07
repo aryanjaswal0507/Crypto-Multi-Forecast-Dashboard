@@ -1,0 +1,14 @@
+{
+  "symbol": "CRV",
+  "trained_at": "2025-11-16T17:01:23.040971Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 0.06846736914032957,
+    "mae": 0.05270217660942078,
+    "mape": 0.089573574093709
+  },
+  "rows_in_data": 1854
+}

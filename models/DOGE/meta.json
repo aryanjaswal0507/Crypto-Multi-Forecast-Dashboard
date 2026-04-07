@@ -1,0 +1,14 @@
+{
+  "symbol": "DOGE",
+  "trained_at": "2025-11-16T17:03:57.738068Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 0.01628326219023365,
+    "mae": 0.011294840923436484,
+    "mape": 0.053961270160447036
+  },
+  "rows_in_data": 3359
+}

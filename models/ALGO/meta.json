@@ -1,0 +1,14 @@
+{
+  "symbol": "ALGO",
+  "trained_at": "2025-11-16T16:51:36.918634Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 0.014291554086763513,
+    "mae": 0.008886073740386961,
+    "mape": 0.046953002658526186
+  },
+  "rows_in_data": 2264
+}

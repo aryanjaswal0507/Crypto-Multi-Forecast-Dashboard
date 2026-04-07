@@ -1,0 +1,14 @@
+{
+  "symbol": "BCH",
+  "trained_at": "2025-11-16T16:55:34.299679Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 23.91144594457001,
+    "mae": 17.929385398763024,
+    "mape": 0.03393603465711303
+  },
+  "rows_in_data": 2963
+}

@@ -1,0 +1,14 @@
+{
+  "symbol": "CFX",
+  "trained_at": "2025-11-16T16:59:19.366698Z",
+  "window": 30,
+  "epochs": 50,
+  "batch_size": 32,
+  "test_days": 30,
+  "metrics": {
+    "rmse": 0.008778699236612173,
+    "mae": 0.006536536087280909,
+    "mape": 0.05416149894972875
+  },
+  "rows_in_data": 1216
+}
